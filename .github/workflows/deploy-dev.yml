@@ -1,0 +1,69 @@
+name: Deploy to GCP Dev
+
+on:
+  push:
+    branches: [master]
+
+concurrency:
+  group: deploy-dev
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    name: Deploy to GCP Dev Environment
+    runs-on: ubuntu-latest
+    environment: development
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Authenticate to GCP
+        uses: google-github-actions/auth@v2
+        with:
+          credentials_json: ${{ secrets.GCP_SA_KEY }}
+
+      - name: Set up Cloud SDK
+        uses: google-github-actions/setup-gcloud@v2
+
+      - name: Build and push Docker images
+        run: |
+          gcloud auth configure-docker ${{ vars.GCP_REGION }}-docker.pkg.dev --quiet
+
+          docker build ./backend \
+            --target production \
+            -t ${{ vars.GCP_REGION }}-docker.pkg.dev/${{ vars.GCP_PROJECT_ID }}/imip/api:${{ github.sha }} \
+            -t ${{ vars.GCP_REGION }}-docker.pkg.dev/${{ vars.GCP_PROJECT_ID }}/imip/api:latest
+
+          docker build ./frontend \
+            --target production \
+            -t ${{ vars.GCP_REGION }}-docker.pkg.dev/${{ vars.GCP_PROJECT_ID }}/imip/frontend:${{ github.sha }} \
+            -t ${{ vars.GCP_REGION }}-docker.pkg.dev/${{ vars.GCP_PROJECT_ID }}/imip/frontend:latest
+
+          docker push ${{ vars.GCP_REGION }}-docker.pkg.dev/${{ vars.GCP_PROJECT_ID }}/imip/api:${{ github.sha }}
+          docker push ${{ vars.GCP_REGION }}-docker.pkg.dev/${{ vars.GCP_PROJECT_ID }}/imip/api:latest
+          docker push ${{ vars.GCP_REGION }}-docker.pkg.dev/${{ vars.GCP_PROJECT_ID }}/imip/frontend:${{ github.sha }}
+          docker push ${{ vars.GCP_REGION }}-docker.pkg.dev/${{ vars.GCP_PROJECT_ID }}/imip/frontend:latest
+
+      - name: Deploy to GCP VM
+        uses: google-github-actions/ssh-compute@v1
+        with:
+          instance_name: ${{ vars.GCP_VM_INSTANCE }}
+          zone: ${{ vars.GCP_ZONE }}
+          ssh_private_key: ${{ secrets.GCP_SSH_PRIVATE_KEY }}
+          command: |
+            cd /opt/imip
+            git pull origin master
+            echo "IMAGE_TAG=${{ github.sha }}" >> .env
+            docker compose pull
+            docker compose up -d --remove-orphans
+            docker compose exec api alembic upgrade head
+            docker system prune -f
+
+      - name: Health check
+        run: |
+          sleep 15
+          curl --fail https://${{ vars.DEV_DOMAIN }}/health || exit 1
+
+      - name: Notify on failure
+        if: failure()
+        run: echo "Deployment failed — check GCP VM logs"

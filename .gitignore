@@ -1,0 +1,181 @@
+# ============================================================
+# Environment & Secrets — NEVER commit these
+# ============================================================
+.env
+.env.local
+.env.*.local
+*.env
+secrets/
+credentials.json
+service-account-key.json
+*.pem
+*.key
+*.p12
+*.pfx
+
+# ============================================================
+# Python
+# ============================================================
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+share/python-wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+MANIFEST
+*.manifest
+*.spec
+pip-log.txt
+pip-delete-this-directory.txt
+htmlcov/
+.tox/
+.nox/
+.coverage
+.coverage.*
+.cache
+nosetests.xml
+coverage.xml
+*.cover
+*.py,cover
+.hypothesis/
+.pytest_cache/
+cover/
+*.mo
+*.pot
+
+# Virtual environments
+.venv/
+venv/
+ENV/
+env/
+env.bak/
+venv.bak/
+
+# mypy
+.mypy_cache/
+.dmypy.json
+dmypy.json
+
+# Ruff
+.ruff_cache/
+
+# ============================================================
+# Node / Frontend
+# ============================================================
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+.pnpm-store/
+dist/
+dist-ssr/
+.vite/
+*.local
+.eslintcache
+.parcelcache
+.next/
+.nuxt/
+.output/
+.vercel/
+*.tsbuildinfo
+
+# ============================================================
+# Terraform
+# ============================================================
+.terraform/
+.terraform.lock.hcl
+*.tfstate
+*.tfstate.*
+*.tfstate.backup
+*.tfplan
+crash.log
+crash.*.log
+override.tf
+override.tf.json
+*_override.tf
+*_override.tf.json
+terraform.tfvars
+terraform.tfvars.json
+*.auto.tfvars
+*.auto.tfvars.json
+
+# ============================================================
+# Docker
+# ============================================================
+docker-compose.override.yml
+
+# ============================================================
+# Database
+# ============================================================
+*.sqlite
+*.sqlite3
+*.db
+pgdata/
+redis-data/
+
+# ============================================================
+# OS artifacts
+# ============================================================
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+Thumbs.db
+desktop.ini
+
+# ============================================================
+# IDE / Editor
+# ============================================================
+.vscode/
+!.vscode/extensions.json
+!.vscode/settings.json.example
+.idea/
+*.swp
+*.swo
+*~
+
+# ============================================================
+# Logs
+# ============================================================
+logs/
+*.log
+celery*.pid
+
+# ============================================================
+# Test artifacts
+# ============================================================
+.pytest_cache/
+test-results/
+zap-reports/
+
+# ============================================================
+# Alembic — keep migrations, ignore generated
+# ============================================================
+# (migrations/versions/ is tracked intentionally)
+
+# ============================================================
+# Documents & uploads (never commit plant IP)
+# ============================================================
+uploads/
+documents/
+*.pdf
+*.docx
+docs/agent-knowledge.private.md

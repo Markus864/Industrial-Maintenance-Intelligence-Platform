@@ -1,0 +1,24 @@
+{
+  "_comment": "Maps fault scenario bit positions in a TIA Portal Data Block to fault codes. Create DB1 in TIA Portal with these BOOL variables. Set/reset bits from your PLC program or manually via the Watch Table to simulate faults.",
+  "db_number": 1,
+  "db_name": "DB_Faults",
+  "variables": [
+    { "offset": "0.0", "fault_code": "E_STOP",        "description": "E-Stop triggered",        "machine": "both" },
+    { "offset": "0.1", "fault_code": "OVER_TEMP",      "description": "Over-temperature alarm",  "machine": "both" },
+    { "offset": "0.2", "fault_code": "PRESSURE_FAULT", "description": "Pressure fault",          "machine": "both" },
+    { "offset": "0.3", "fault_code": "CONVEYOR_JAM",   "description": "Conveyor jam",            "machine": "both" },
+    { "offset": "0.4", "fault_code": "DRIVE_FAULT",    "description": "Drive fault",             "machine": "both" },
+    { "offset": "0.5", "fault_code": "SENSOR_LOSS",    "description": "Sensor loss",             "machine": "both" },
+    { "offset": "0.6", "fault_code": "COMMS_TIMEOUT",  "description": "Communications timeout", "machine": "both" },
+    { "offset": "0.7", "fault_code": "POWER_CYCLE",    "description": "Power cycle event",       "machine": "both" }
+  ],
+  "tia_portal_instructions": {
+    "step1": "Open TIA Portal and connect to your PLC",
+    "step2": "Add a new Data Block: Program blocks → Add new block → Data Block → DB1 → name it 'DB_Faults'",
+    "step3": "Add 8 BOOL variables: Fault_EStop, Fault_OverTemp, Fault_Pressure, Fault_ConveyorJam, Fault_Drive, Fault_SensorLoss, Fault_CommsTimeout, Fault_PowerCycle",
+    "step4": "Compile and download to PLC",
+    "step5": "Use Watch Table to manually set/reset bits to simulate faults",
+    "step6": "Update machines.json with your PLC IP address",
+    "step7": "Run: python test_connection.py --ip YOUR_PLC_IP --scan-dbs --read-db 1"
+  }
+}

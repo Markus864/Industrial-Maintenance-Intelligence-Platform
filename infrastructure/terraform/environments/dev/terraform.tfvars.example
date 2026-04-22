@@ -1,0 +1,8 @@
+# Copy to terraform.tfvars and fill in — NEVER commit terraform.tfvars
+project_id      = "your-gcp-project-id"
+region          = "us-central1"
+zone            = "us-central1-b"
+vm_machine_type = "e2-standard-2"
+vm_disk_size_gb = 100
+db_tier         = "db-g1-small"
+db_password     = "CHANGE_ME_STRONG_PASSWORD"

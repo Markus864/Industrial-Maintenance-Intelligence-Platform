@@ -1,0 +1,8 @@
+# S7 PLC Poller — Windows Service
+# Python 3.12, runs on Industrial PC (Windows)
+python-snap7==1.3         # Siemens S7 protocol (read-only)
+pywin32==306              # Windows Service hosting
+httpx==0.27.2             # Async HTTP client for API calls
+pydantic==2.9.2           # Event schema validation
+python-dotenv==1.0.1
+structlog==24.4.0

@@ -1,0 +1,49 @@
+# ============================================================
+# Development overrides — mount source code for hot reload
+# Usage: docker compose -f docker-compose.yml -f docker-compose.dev.yml up
+# ============================================================
+
+services:
+
+  api:
+    build:
+      target: development
+    command: uvicorn app.main:app --host 0.0.0.0 --port 8000 --reload
+    volumes:
+      - ./backend:/app
+      - document_storage:/data/documents
+    ports:
+      - "8000:8000"
+    environment:
+      - APP_ENV=development
+      - APP_DEBUG=true
+
+  worker:
+    build:
+      target: development
+    volumes:
+      - ./backend:/app
+
+  beat:
+    build:
+      target: development
+    volumes:
+      - ./backend:/app
+
+  nginx:
+    build:
+      context: .
+      dockerfile: infrastructure/nginx/Dockerfile
+    volumes:
+      - ./infrastructure/nginx/nginx.conf:/etc/nginx/nginx.conf:ro
+      - ./infrastructure/nginx/conf.d:/etc/nginx/conf.d:ro
+    ports:
+      - "80:80"
+
+  db:
+    ports:
+      - "5432:5432"    # Expose for local DB tools
+
+  redis:
+    ports:
+      - "6379:6379"    # Expose for local debugging

@@ -1,0 +1,11 @@
+[
+  {
+    "asset_id": "PLC-001",
+    "name": "Demo PLC — CPU 319-3 PN/DP",
+    "ip": "192.168.1.100",
+    "rack": 0,
+    "slot": 2,
+    "fault_db": 1,
+    "comment": "6ES7-318-3EL00-0AB0. S7-300: rack=0, slot=2. Connects via PROFINET port (TCP/IP). No PUT/GET config needed."
+  }
+]
