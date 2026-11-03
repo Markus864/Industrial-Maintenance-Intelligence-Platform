@@ -8,7 +8,7 @@ This platform integrates with existing plant infrastructure (Siemens TIA Portal 
 
 **Key Outcomes:**
 - Instant access to electrical/mechanical drawings, manuals, and past work orders at the machine
-- AI chatbot (Claude) for guided troubleshooting with citations from verified asset documents
+- AI chatbot (Google Gemini) for guided troubleshooting with citations from verified asset documents
 - Automated corrective action write-back to eMaint
 - Automated 5 Whys root cause analysis for downtime events >120 minutes
 - Full downtime traceability with timestamped asset/technician attribution
@@ -85,6 +85,12 @@ This platform integrates with existing plant infrastructure (Siemens TIA Portal 
 
 ---
 
+### Where the AI runs
+
+The app, the database and all plant data run on your own server (Docker), and the PLC poller only reads from the PLC. The chatbot and the 5 Whys write-ups call Google's Gemini API, so questions and the document excerpts they cite are sent to the cloud. Every AI call goes through `backend/app/services/ai.py`, so swapping in a local model (for example Ollama) means changing that one file.
+
+---
+
 ## Repository Structure
 
 ```
@@ -95,7 +101,7 @@ This platform integrates with existing plant infrastructure (Siemens TIA Portal 
 │   │   ├── db/                 # Database session, base
 │   │   ├── models/             # SQLAlchemy models (8 tables)
 │   │   ├── schemas/            # Pydantic v2 schemas
-│   │   ├── services/           # Business logic, eMaint API, Claude AI
+│   │   ├── services/           # Business logic, eMaint API, Gemini AI
 │   │   └── tasks/              # Celery tasks (5 Whys, doc indexing)
 │   └── tests/
 ├── frontend/                   # React 18 + Vite PWA
@@ -149,7 +155,7 @@ This platform integrates with existing plant infrastructure (Siemens TIA Portal 
 - [ ] End-to-end workflow validation on GCP
 
 ### Phase 3 — AI, Automation & Production Cutover (Weeks 14–24)
-- [ ] AI chatbot: LangChain + Claude API (doc retrieval, inventory, web search)
+- [ ] AI chatbot: Google Gemini API (doc retrieval, inventory, web search)
 - [ ] Corrective action refinement workflow
 - [ ] Automated 5 Whys generation with eMaint write-back (Celery)
 - [ ] Supervisor/management reporting dashboard
