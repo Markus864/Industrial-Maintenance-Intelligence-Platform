@@ -174,4 +174,4 @@ GitHub Flow: work on a feature branch (`feature/`, `fix/`, `chore/`, `docs/`) an
 
 ## License
 
-Proprietary. All rights reserved.
+MIT. See [LICENSE](LICENSE).
