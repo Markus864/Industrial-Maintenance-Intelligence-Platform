@@ -1,8 +1,10 @@
 name: Deploy to GCP Dev
 
+# Manual only: run it from the Actions tab. A push never deploys.
+# Needs the GCP_SA_KEY and GCP_SSH_PRIVATE_KEY secrets and the GCP_* / DEV_DOMAIN
+# variables, none of which are set in this repository.
 on:
-  push:
-    branches: [master]
+  workflow_dispatch:
 
 concurrency:
   group: deploy-dev
